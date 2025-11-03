@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <title>Quay Giải Thưởng May Mắn</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+      background: #fffafc;
+    }
+    #logo {
+      width: 150px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      color: #d63384;
+      margin-bottom: 15px;
+    }
+    .wheel-container {
+      position: relative;
+      display: inline-block;
+    }
+    .arrow {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 20px solid transparent;
+      border-right: 20px solid transparent;
+      border-bottom: 30px solid #ff1744;
+      z-index: 10;
+    }
+    canvas {
+      margin: 0 auto;
+      display: block;
+      border-radius: 50%;
+      box-shadow: 0 0 10px rgba(0,0,0,0.15);
+    }
+    button {
+      padding: 12px 24px;
+      font-size: 18px;
+      margin-top: 16px;
+      border-radius: 8px;
+      border: none;
+      background-color: #ff4081;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {background-color: #e91e63;}
+    #result {
+      margin-top: 18px;
+      font-weight: bold;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Thay link ảnh logo ở đây -->
+  <img id="logo" src="https://i.imgur.com/abc123.png" alt="Logo thương hiệu">
+
+  <h1>🎡 Quay May Mắn – Nhận thưởng 18k–50k 🎁</h1>
+
+  <div class="wheel-container">
+    <div class="arrow"></div>
+    <canvas id="canvas" width="400" height="400"></canvas>
+  </div>
+
+  <br>
+  <button id="spinBtn">QUAY NGAY</button>
+  <div id="result"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/1.20.3/TweenMax.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/zarocknz/javascript-winwheel/Winwheel.min.js"></script>
+
+  <script>
+    const prizes = [
+      { text: "18.000₫" },
+      { text: "20.000₫" },
+      { text: "25.000₫" },
+      { text: "30.000₫" },
+      { text: "35.000₫" },
+      { text: "50.000₫" },
+    ];
+
+    function randomColor() {
+      const colors = ["#ffadad","#ffd6a5","#fdffb6","#caffbf","#9bf6ff","#a0c4ff","#bdb2ff"];
+      return colors[Math.floor(Math.random() * colors.length)];
+    }
+
+    const theWheel = new Winwheel({
+      'canvasId': 'canvas',
+      'numSegments': prizes.length,
+      'segments': prizes.map(p => ({ 'fillStyle': randomColor(), 'text': p.text })),
+      'animation': {
+        'type': 'spinToStop',
+        'duration': 10,
+        'spins': 12,
+        'callbackFinished': showPrize
+      }
+    });
+
+    document.getElementById('spinBtn').addEventListener('click', function() {
+      if (theWheel.animation.tween) return;
+      const stopAt = Math.floor(Math.random() * 360);
+      theWheel.animation.stopAngle = stopAt;
+      theWheel.startAnimation();
+      document.getElementById('result').textContent = "Đang quay...";
+    });
+
+    function showPrize(segment) {
+      const text = segment ? segment.text : theWheel.getIndicatedSegment().text;
+      document.getElementById('result').textContent = "🎉 Chúc mừng! Bạn nhận: " + text;
+    }
+  </script>
+</body>
+</html>
